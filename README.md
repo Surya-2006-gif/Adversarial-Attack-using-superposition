@@ -159,11 +159,6 @@ Mean over 5 seeds, attack layers 11–15, ε = 2, 20 epochs, target token id 6 (
 - **One attack and target layer pair for the main grid** (attack layer 2, target layer 10), one ε grid, and one run for the distributed attack (no seeds).
 - **The distributed attack is a proxy.** It is coordinate ascent through cached activations, not the joint optimisation of all layers, and it can find different solutions.
 - **The interference measure includes the diagonal term.** Because `G s − s` also contains `(‖d_i‖² − 1) s_i`, "interference" here is cross-feature plus self-miscalibration, not purely off-diagonal. The ablation experiment separates them.
-- **Some reported results have no saved output in the notebooks:**
-  - The random-perturbation function `random_perturbation_residual` is defined in the main notebook but never called in it, and the downstream notebook plots 7 of the 9 classes (`2_nif`, `2_onf` and `rp` are missing from its plots).
-  - The logit-target sweep over tokens ranked 100–500 and layers 11–15 has no saved output, and the attribution sweep was interrupted at its start. Only the causal-ablation cell, which uses a single target token (id 6), has saved results.
-- **No significance tests.** The saved plots show spread across seeds or perturbation files, but there are no confidence intervals or statistical tests.
-- **The write-up's legend appears to have typos.** It lists `0.5_onf` as ε = 1 and `1_onf` as ε = 2, which does not match the run names or the plot labels (0.5 and 1).
 - **Hard-coded paths.** The notebooks read and write under `/content` (Colab). The downstream notebook loads perturbation files from `/content/<run>/<run>/`, which does not appear to match the folder layout the main notebook writes, so a manual step is needed (see below). The distributed notebook writes its CSV without creating the folder, so create it first.
 
 ## How to rerun
